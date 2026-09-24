@@ -58,8 +58,8 @@
     }
     await navigator.clipboard.writeText(buildBody());
     if (copyButton) {
-      // Mutate the existing bilingual <span> nodes via textContent only
-      // (XSS-safe, and the active-language span stays the visible one).
+      // Each language document retains its own label span. Use textContent
+      // only, and tolerate the absent counterpart without injecting HTML.
       const zh = copyButton.querySelector('[data-t="zh"]');
       const en = copyButton.querySelector('[data-t="en"]');
       const prevZh = zh ? zh.textContent : "";

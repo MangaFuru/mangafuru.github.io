@@ -1,0 +1,75 @@
+[
+  {
+    "zh": "/zh-hant/",
+    "en": "/en/",
+    "fragments": [],
+    "default": "/"
+  },
+  {
+    "zh": "/zh-hant/getting-started.html",
+    "en": "/en/getting-started.html",
+    "fragments": [
+      "local-files",
+      "komga",
+      "external-sources",
+      "library-reader",
+      "backup",
+      "troubleshooting"
+    ],
+    "default": "/getting-started.html"
+  },
+  {
+    "zh": "/zh-hant/repositories.html",
+    "en": "/en/repositories.html",
+    "fragments": [],
+    "default": "/repositories.html"
+  },
+  {
+    "zh": "/zh-hant/source-development.html",
+    "en": "/en/source-development.html",
+    "fragments": [],
+    "default": "/source-development.html"
+  },
+  {
+    "zh": "/zh-hant/faq.html",
+    "en": "/en/faq.html",
+    "fragments": [],
+    "default": "/faq.html"
+  },
+  {
+    "zh": "/zh-hant/support.html",
+    "en": "/en/support.html",
+    "fragments": [],
+    "default": "/support.html"
+  },
+  {
+    "zh": "/zh-hant/privacy.html",
+    "en": "/en/privacy.html",
+    "fragments": [],
+    "default": "/privacy.html"
+  },
+  {
+    "zh": "/zh-hant/terms.html",
+    "en": "/en/terms.html",
+    "fragments": [],
+    "default": "/terms.html"
+  },
+  {
+    "zh": "/zh-hant/oss.html",
+    "en": "/en/oss.html",
+    "fragments": [],
+    "default": "/oss.html"
+  },
+  {
+    "zh": "/zh-hant/guides/komga-ios.html",
+    "en": "/en/guides/komga-ios.html",
+    "fragments": [],
+    "default": "/guides/komga-ios.html"
+  },
+  {
+    "zh": "/zh-hant/guides/local-files-ios.html",
+    "en": "/en/guides/local-files-ios.html",
+    "fragments": [],
+    "default": "/guides/local-files-ios.html"
+  }
+]

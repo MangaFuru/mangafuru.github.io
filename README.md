@@ -16,24 +16,53 @@ This repository owns the public website content:
 - `terms.html` - terms of use.
 - `404.html` - not-found page.
 - `assets/styles.css` - manga "FURU!" design system (dark, comic energy; no framework).
-- `assets/lang.js` - first-party bilingual switch (中 / EN).
+- `assets/lang.js` - fragment preservation for fixed-language links.
 - `assets/report.js` - support-page issue-draft generator.
 - `assets/*.png` - brand visuals copied from the MangaFuru app.
 
 No build step is required. GitHub Pages can serve the repository root directly.
 
-## Bilingual (中 / EN)
+## Language URLs and editing
 
-Every page ships both languages inline. The switch keys off `<html lang>`:
+Canonical Traditional Chinese pages use `/zh-hant/`; matching English pages use
+`/en/`. Every unprefixed route serves the exact English document and canonicalizes
+to its `/en/` counterpart; keep these default copies synchronized when editing. `site-routes.json` is the paired route and retained-fragment contract.
+Language comes from the URL, even without JavaScript. `assets/lang.js` only
+preserves fragments on real language links; it never reads browser preferences
+or rewrites page language. Edit each pair and English default copy together and review translation meaning.
+The Traditional Chinese legal text remains the controlling version.
 
-- Static markup sets `lang="zh-Hant"`, and `styles.css` hides the `[data-t="en"]`
-  blocks, so the site renders correctly **even with JavaScript disabled**.
-- `lang.js` only adds the header toggle, swaps `<title>`/description, and
-  persists the choice. It is first-party — no third-party scripts.
-- Per-section content lives in `<span data-t="zh">…</span><span data-t="en">…</span>`
-  (or `<div data-t="…">` for blocks). Placeholders use `data-ph-zh` / `data-ph-en`.
-- **The Traditional Chinese text is the controlling version**; English is a
-  convenience translation. Keep both in sync when editing legal pages.
+The `x-default` alternate points to the English canonical. Each canonical page has a localized title, description, Open Graph metadata,
+self-canonical, and reciprocal `zh-Hant`, `en`, and `x-default` alternatives.
+Use root-absolute shared assets and language-local internal links. The two guides
+under `zh-hant/guides/` and `en/guides/` describe Komga and local files. Their SVG artwork
+is original workflow illustration, not app screenshots or third-party content.
+The sitemap lists exactly the 22 canonical pages; exclude the eleven unprefixed English aliases, 404 and index aliases.
+
+## Local verification
+
+No dependencies are required for the Python checks; JavaScript tests use Node's
+built-in runner. Run from this repository:
+
+```sh
+python3 scripts/validate_site.py
+python3 -m unittest discover -s tests
+node --test tests/scripts.test.cjs
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+The validator checks language pairs, canonical/alternate metadata, links, assets,
+retained anchors, brand data and sitemap coverage. Negative tests intentionally
+remove or corrupt a page, canonical, alternate, asset, fragment and sitemap entry.
+Script tests cover safe support preview/copy and preference-independent language
+navigation. Browser smoke: both home pages, both guides, legal and support pages;
+390px and desktop layouts, no-script content, keyboard language links and retained
+fragments. Do not submit a GitHub issue during a smoke test.
+
+After authorized publication, verify public HTML matches the reviewed revision.
+Local validation does not prove Pages deployment, Google sitemap processing,
+HTML indexing or ranking gains. Keep each result separate. App Store keyword
+manifests inform editorial topics, not meta-keyword tags or search-volume claims.
 
 ## Content Rules
 

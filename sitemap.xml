@@ -1,12 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mangafuru.github.io/</loc></url>
-  <url><loc>https://mangafuru.github.io/getting-started.html</loc></url>
-  <url><loc>https://mangafuru.github.io/repositories.html</loc></url>
-  <url><loc>https://mangafuru.github.io/source-development.html</loc></url>
-  <url><loc>https://mangafuru.github.io/faq.html</loc></url>
-  <url><loc>https://mangafuru.github.io/support.html</loc></url>
-  <url><loc>https://mangafuru.github.io/privacy.html</loc></url>
-  <url><loc>https://mangafuru.github.io/terms.html</loc></url>
-  <url><loc>https://mangafuru.github.io/oss.html</loc></url>
+  <url><loc>https://mangafuru.github.io/zh-hant/</loc></url>
+  <url><loc>https://mangafuru.github.io/en/</loc></url>
+  <url><loc>https://mangafuru.github.io/zh-hant/getting-started.html</loc></url>
+  <url><loc>https://mangafuru.github.io/en/getting-started.html</loc></url>
+  <url><loc>https://mangafuru.github.io/zh-hant/repositories.html</loc></url>
+  <url><loc>https://mangafuru.github.io/en/repositories.html</loc></url>
+  <url><loc>https://mangafuru.github.io/zh-hant/source-development.html</loc></url>
+  <url><loc>https://mangafuru.github.io/en/source-development.html</loc></url>
+  <url><loc>https://mangafuru.github.io/zh-hant/faq.html</loc></url>
+  <url><loc>https://mangafuru.github.io/en/faq.html</loc></url>
+  <url><loc>https://mangafuru.github.io/zh-hant/support.html</loc></url>
+  <url><loc>https://mangafuru.github.io/en/support.html</loc></url>
+  <url><loc>https://mangafuru.github.io/zh-hant/privacy.html</loc></url>
+  <url><loc>https://mangafuru.github.io/en/privacy.html</loc></url>
+  <url><loc>https://mangafuru.github.io/zh-hant/terms.html</loc></url>
+  <url><loc>https://mangafuru.github.io/en/terms.html</loc></url>
+  <url><loc>https://mangafuru.github.io/zh-hant/oss.html</loc></url>
+  <url><loc>https://mangafuru.github.io/en/oss.html</loc></url>
+  <url><loc>https://mangafuru.github.io/zh-hant/guides/komga-ios.html</loc></url>
+  <url><loc>https://mangafuru.github.io/en/guides/komga-ios.html</loc></url>
+  <url><loc>https://mangafuru.github.io/zh-hant/guides/local-files-ios.html</loc></url>
+  <url><loc>https://mangafuru.github.io/en/guides/local-files-ios.html</loc></url>
 </urlset>

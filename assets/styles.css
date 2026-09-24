@@ -225,7 +225,7 @@ h1, h2, h3 { overflow-wrap: anywhere; }
   overflow: hidden;
   flex: 0 0 auto;
 }
-.lang-toggle button {
+.lang-toggle a {
   appearance: none;
   border: 0;
   background: transparent;
@@ -238,7 +238,7 @@ h1, h2, h3 { overflow-wrap: anywhere; }
   min-width: 40px;
   transition: background 0.15s, color 0.15s;
 }
-.lang-toggle button[aria-pressed="true"] { background: var(--gold); color: var(--gold-ink); }
+.lang-toggle a[aria-current="page"] { background: var(--gold); color: var(--gold-ink); }
 
 /* ---------- ticker (action band) ---------- */
 .ticker {
@@ -825,3 +825,14 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shado
   .guide-grid { grid-template-columns: 1fr; }
   .guide-section { padding: 20px; }
 }
+
+.lang-toggle a { text-decoration: none; display: inline-block; }
+.lang-toggle a:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; }
+.guide-visual { margin: 28px 0; }
+.guide-visual img { width: 100%; height: auto; border-radius: 16px; }
+.guide-visual figcaption { color: var(--ink-dim); font-size: 14px; margin-top: 10px; }
+
+/* Keep policy URLs and data tables inside the mobile reading column. */
+.doc-shell a { overflow-wrap: anywhere; }
+.table-scroll { max-width: 100%; overflow-x: auto; }
+.table-scroll:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
