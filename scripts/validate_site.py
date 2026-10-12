@@ -116,6 +116,8 @@ def validate(root):
                 fail(route, 'missing paired language links')
             if route in ('/zh-hant/', '/en/') and 'Manga Furu' not in p.body:
                 fail(route, 'missing visible brand alias')
+            if route in ('/zh-hant/', '/en/') and 'Manga Furu' not in p.title:
+                fail(route, 'missing title brand alias')
     for route, p in pages.items():
         for tag, a in p.tags:
             attr = 'src' if tag in ('img', 'script', 'source') else 'href' if tag in ('a', 'link') else None
@@ -153,8 +155,14 @@ def validate(root):
             fail('sitemap.xml', 'canonical route mismatch')
     except (OSError, ET.ParseError):
         fail('sitemap.xml', 'missing or malformed XML')
+    try:
+        locs = (root / 'sitemap.txt').read_text(encoding='utf-8').splitlines()
+        if len(locs) != len(routes) or set(locs) != {ORIGIN + r for r in routes}:
+            fail('sitemap.txt', 'canonical route mismatch')
+    except (OSError, UnicodeError):
+        fail('sitemap.txt', 'missing or invalid UTF-8 text sitemap')
     robots = (root / 'robots.txt').read_text()
-    if f'Sitemap: {ORIGIN}/sitemap.xml' not in robots or any(l.strip().lower().startswith('disallow:') and l.split(':', 1)[1].strip() for l in robots.splitlines()):
+    if any(f'Sitemap: {ORIGIN}/{name}' not in robots for name in ('sitemap.xml', 'sitemap.txt')) or any(l.strip().lower().startswith('disallow:') and l.split(':', 1)[1].strip() for l in robots.splitlines()):
         fail('robots.txt', 'blocked crawling or missing sitemap')
     return errors
 

@@ -23,6 +23,21 @@ class SiteContract(unittest.TestCase):
     def test_real_site(self):
         self.assertEqual(validator.validate(ROOT), [])
 
+    def test_text_sitemap_canonical_routes(self):
+        pairs = json.loads((ROOT / 'site-routes.json').read_text())
+        expected = [validator.ORIGIN + pair[k] for pair in pairs for k in ('zh', 'en')]
+        self.assertEqual((ROOT / 'sitemap.txt').read_text().splitlines(), expected)
+
+    def test_home_title_exposes_brand_alias(self):
+        for route in ('/en/', '/zh-hant/'):
+            page = validator.Page(validator.file_for(ROOT, route).read_text())
+            self.assertIn('Manga Furu', page.title)
+
+    def test_local_file_sections_are_directly_addressable(self):
+        for lang in ('en', 'zh-hant'):
+            page = validator.Page((ROOT / lang / 'guides/local-files-ios.html').read_text())
+            self.assertTrue({'cbz', 'epub', 'pdf', 'import'}.issubset(page.ids))
+
     def check_mutation(self, path, old=None, new=None, expected=''):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
@@ -56,6 +71,15 @@ class SiteContract(unittest.TestCase):
 
     def test_sitemap_drift(self):
         self.check_mutation('sitemap.xml', '<loc>https://mangafuru.github.io/en/</loc>', '<loc>https://mangafuru.github.io/404.html</loc>', 'sitemap.xml: canonical route mismatch')
+
+    def test_missing_text_sitemap(self):
+        self.check_mutation('sitemap.txt', expected='sitemap.txt: missing')
+
+    def test_text_sitemap_alias(self):
+        self.check_mutation('sitemap.txt', 'https://mangafuru.github.io/en/\n', 'https://mangafuru.github.io/\n', 'sitemap.txt: canonical route mismatch')
+
+    def test_duplicate_text_sitemap(self):
+        self.check_mutation('sitemap.txt', 'https://mangafuru.github.io/zh-hant/\n', 'https://mangafuru.github.io/en/\n', 'sitemap.txt: canonical route mismatch')
 
     def test_broken_asset(self):
         self.check_mutation('en/faq.html', '/assets/styles.css', '/assets/missing.css', 'broken href: /assets/missing.css')

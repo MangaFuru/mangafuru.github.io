@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://mangafuru.github.io/sitemap.xml
+Sitemap: https://mangafuru.github.io/sitemap.txt

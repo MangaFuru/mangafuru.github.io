@@ -37,7 +37,17 @@ self-canonical, and reciprocal `zh-Hant`, `en`, and `x-default` alternatives.
 Use root-absolute shared assets and language-local internal links. The two guides
 under `zh-hant/guides/` and `en/guides/` describe Komga and local files. Their SVG artwork
 is original workflow illustration, not app screenshots or third-party content.
-The sitemap lists exactly the 22 canonical pages; exclude the eleven unprefixed English aliases, 404 and index aliases.
+Both `sitemap.xml` and `sitemap.txt` list exactly the 22 canonical pages; exclude the eleven unprefixed English aliases, 404 and index aliases.
+Generate both from `site-routes.json` with `python3 scripts/generate_sitemaps.py`.
+The text format contains only one absolute URL per line and is an additional
+Google-supported discovery entry point, not an indexing guarantee. Both are
+declared in robots.txt. Keep the existing XML endpoint available.
+
+Local-file guides retain the original `step-*` anchors and expose `#cbz`,
+`#epub`, `#pdf` and `#import` for format-specific inbound links and language
+switching. Update their visible editorial date and TechArticle `dateModified`
+only when making substantive content changes. Home titles associate MangaFuru
+with the spaced spelling Manga Furu; the FAQ explains the same product identity.
 
 ## Local verification
 
@@ -46,6 +56,7 @@ built-in runner. Run from this repository:
 
 ```sh
 python3 scripts/validate_site.py
+python3 scripts/generate_sitemaps.py --check
 python3 -m unittest discover -s tests
 node --test tests/scripts.test.cjs
 python3 -m http.server 8765 --bind 127.0.0.1

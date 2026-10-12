@@ -33,7 +33,9 @@
   {
     "zh": "/zh-hant/faq.html",
     "en": "/en/faq.html",
-    "fragments": [],
+    "fragments": [
+      "manga-furu"
+    ],
     "default": "/faq.html"
   },
   {
@@ -69,7 +71,17 @@
   {
     "zh": "/zh-hant/guides/local-files-ios.html",
     "en": "/en/guides/local-files-ios.html",
-    "fragments": [],
+    "fragments": [
+      "step-1",
+      "step-2",
+      "step-3",
+      "step-4",
+      "step-5",
+      "cbz",
+      "epub",
+      "pdf",
+      "import"
+    ],
     "default": "/guides/local-files-ios.html"
   }
 ]
