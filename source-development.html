@@ -2,162 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Develop and publish your own source | MangaFuru</title>
-  <meta name="description" content="A developer overview of MangaFuru source packages and repository delivery, including prerequisites, package responsibilities, index format, and compatibility testing.">
-  <link rel="canonical" href="https://mangafuru.github.io/en/source-development.html">
-  <meta property="og:title" content="Develop and publish your own source | MangaFuru">
-  <meta property="og:description" content="A developer overview of MangaFuru source packages and repository delivery, including prerequisites, package responsibilities, index format, and compatibility testing.">
-  <meta property="og:site_name" content="MangaFuru">
-  <meta property="og:url" content="https://mangafuru.github.io/en/source-development.html">
-  <meta property="og:image" content="https://mangafuru.github.io/assets/social-mangafuru.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#0a0a0c">
-  <link rel="icon" href="/assets/app-icon.png">
-  <link rel="stylesheet" href="/assets/styles.css">
-  <link rel="alternate" hreflang="zh-Hant" href="https://mangafuru.github.io/zh-hant/source-development.html">
-  <link rel="alternate" hreflang="en" href="https://mangafuru.github.io/en/source-development.html">
-  <link rel="alternate" hreflang="x-default" href="https://mangafuru.github.io/en/source-development.html">
+  <script>
+    (() => {
+      const destination = 'https://mangafuru.app/en/source-development.html' + window.location.search + window.location.hash;
+      window.location.replace(destination);
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=https://mangafuru.app/en/source-development.html">
+  <link rel="canonical" href="https://mangafuru.app/en/source-development.html">
+  <title>MangaFuru — redirecting</title>
 </head>
-<body class="doc-page">
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/en/" aria-label="MangaFuru">
-        <img src="/assets/app-icon.png" alt="" width="38" height="38">
-        <span>MangaFuru</span>
-      </a>
-      <nav class="nav" aria-label="Primary">
-        <a aria-current="page" href="/en/getting-started.html"><span data-t="en">Guides</span></a>
-        <a href="/en/faq.html">FAQ</a>
-        <a href="/en/support.html"><span data-t="en">Report</span></a>
-        <a href="/en/privacy.html"><span data-t="en">Privacy</span></a>
-        <a href="/en/terms.html"><span data-t="en">Terms</span></a>
-        <a class="nav-download" href="https://apps.apple.com/us/app/mangafuru/id6786539287" rel="noopener"><span data-t="en">Download</span></a>
-      </nav>
-      <div class="lang-toggle" role="group" aria-label="Language / 語言">
-<a href="/zh-hant/source-development.html" hreflang="zh-Hant" lang="zh-Hant" data-language-link="" aria-label="切換至繁體中文">繁中</a>
-<a href="/en/source-development.html" hreflang="en" lang="en" data-language-link="" aria-label="Switch to English" aria-current="page">EN</a>
-</div>
-    </div>
-  </header>
-
-  <section class="doc-hero">
-    <div class="hero-speed" aria-hidden="true"></div>
-    <div class="doc-shell">
-      <p class="kicker"><span data-t="en">Developer guide</span></p>
-      <h1 class="doc-title"><span data-t="en">Develop and publish your own source</span></h1>
-      <p class="updated"><span data-t="en">This is not required for ordinary use. You need experience with Kotlin, Gradle, HTTP, and web parsing.</span></p>
-    </div>
-  </section>
-
-  <main class="doc-shell doc-body">
-    <div class="summary-card" style="margin-top:0">
-      <p><span data-t="en"><strong>MangaFuru does not currently provide a standalone source SDK or an in-app source builder.</strong> You must create a compatible Android source package, produce an APK, and publish it through a compatible repository index. Direct APK file installation is not currently supported.</span></p>
-    </div>
-
-    <nav class="toc" aria-label="On this page">
-      <h2><span data-t="en">On this page</span></h2>
-      <ol>
-        <li><a href="#prerequisites"><span data-t="en">Prerequisites</span></a></li>
-        <li><a href="#contract"><span data-t="en">Package responsibilities</span></a></li>
-        <li><a href="#publish"><span data-t="en">Repository structure</span></a></li>
-        <li><a href="#index"><span data-t="en">Index metadata</span></a></li>
-        <li><a href="#verify"><span data-t="en">Compatibility checks</span></a></li>
-      </ol>
-    </nav>
-
-    <section class="guide-section" id="prerequisites">
-      <h2><span class="n">01</span><span data-t="en">What you need before starting</span></h2>
-      <ul class="doc-checklist">
-        <li><span data-t="en">Kotlin and Gradle/Android project builds.</span></li>
-        <li><span data-t="en">HTTP requests, status codes, headers, cookies, and login flows.</span></li>
-        <li><span data-t="en">HTML structure, CSS selectors, and web parsing.</span></li>
-        <li><span data-t="en">The target service's terms, access rights, and responsible request rates.</span></li>
-      </ul>
-      <div class="doc-note"><span data-t="en">Never place real credentials or private tokens in source code, APKs, test fixtures, or a public repository.</span></div>
-    </section>
-
-    <section class="guide-section" id="contract">
-      <h2><span class="n">02</span><span data-t="en">What must a source package do?</span></h2>
-      <p><span data-t="en">A source package is not a manga data file; it is an executable connector. It normally owns these flows:</span></p>
-      <ol class="guide-steps">
-        <li><span class="n">1</span><span data-t="en"><strong>Catalog and search.</strong> Return popular, latest, search results, and pagination state.</span></li>
-        <li><span class="n">2</span><span data-t="en"><strong>Titles and chapters.</strong> Provide title, cover, description, status, chapter list, and stable identity data.</span></li>
-        <li><span class="n">3</span><span data-t="en"><strong>Reader pages.</strong> Return every page in the correct order and handle required request headers.</span></li>
-        <li><span class="n">4</span><span data-t="en"><strong>Optional settings.</strong> If the service needs login, mirrors, or other options, expose clear settings without leaking sensitive data.</span></li>
-      </ol>
-    </section>
-
-    <section class="guide-section" id="publish">
-      <h2><span class="n">03</span><span data-t="en">Publish through a repository</span></h2>
-      <p><span data-t="en">A successful build produces an APK. MangaFuru does not read your Kotlin source code directly; it finds package metadata in a repository index and then downloads the APK. A traditional repository usually follows this structure:</span></p>
-      <pre class="code-block"><code>repo/
-├── index.min.json
-├── apk/
-│   └── example-source-v1.0.1.apk
-└── icon/
-    └── com.example.source.png</code></pre>
-      <p><span data-t="en">The index, APK, and icon must be publicly readable over HTTPS. Filename case and index metadata must match exactly.</span></p>
-    </section>
-
-    <section class="guide-section" id="index">
-      <h2><span class="n">04</span><span data-t="en">Minimum index metadata</span></h2>
-      <p><span data-t="en"><code>index.min.json</code> is a package index, not a content catalog. This fictional example shows the traditional format:</span></p>
-      <pre class="code-block"><code>[
-  {
-    "name": "Example Source",
-    "pkg": "com.example.source",
-    "apk": "example-source-v1.0.1.apk",
-    "lang": "en",
-    "code": 1,
-    "version": "1.6.1",
-    "nsfw": 0,
-    "sources": [
-      {
-        "name": "Example Source",
-        "lang": "en",
-        "id": "123456789",
-        "baseUrl": "https://example.com"
-      }
-    ]
-  }
-]</code></pre>
-      <ul class="doc-checklist">
-        <li><span data-t="en"><code>pkg</code> is the stable install identity; do not casually change it between updates.</span></li>
-        <li><span data-t="en"><code>code</code> must increase for every published update.</span></li>
-        <li><span data-t="en"><code>sources[].id</code> must stay stable or existing library items may no longer map back to their source.</span></li>
-        <li><span data-t="en"><code>apk</code> must match a real file under <code>apk/</code>.</span></li>
-      </ul>
-    </section>
-
-    <section class="guide-section" id="verify">
-      <h2><span class="n">05</span><span data-t="en">Do not stop at “it builds”</span></h2>
-      <p><span data-t="en">Producing an APK with the Android toolchain does not guarantee complete compatibility with MangaFuru's iOS runtime. Before publishing, verify every layer:</span></p>
-      <ol class="guide-steps">
-        <li><span class="n">1</span><span data-t="en"><strong>The repository loads.</strong> Add the full HTTPS index URL and confirm the package appears.</span></li>
-        <li><span class="n">2</span><span data-t="en"><strong>The source installs.</strong> Confirm the APK downloads, converts, loads, and appears in Browse.</span></li>
-        <li><span class="n">3</span><span data-t="en"><strong>The full reading flow works.</strong> Test popular, latest, search, title details, chapters, and real pages.</span></li>
-        <li><span class="n">4</span><span data-t="en"><strong>Updates preserve existing data.</strong> Publish a higher version and confirm stable IDs, library items, and resume mapping still work.</span></li>
-      </ol>
-      <div class="doc-note"><span data-t="en"><strong>Compatibility limits:</strong> A source package can fail to install or run if it depends on unsupported Android APIs, a newer package interface, or unusual bytecode. When reporting a problem, include reproducible steps and sanitized error details.</span></div>
-      <p><span data-t="en">For ordinary install and management steps, see <a href="/en/repositories.html">Repositories and external sources</a>.</span></p>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-bottom" style="border-top:0">
-        <span>© 2026 MangaFuru Team</span>
-        <span>
-          <a href="https://apps.apple.com/us/app/mangafuru/id6786539287" rel="noopener"><span data-t="en">Download</span></a> ·
-          <a href="/en/getting-started.html"><span data-t="en">Getting started</span></a> ·
-          <a href="/en/repositories.html">Repository</a> ·
-          <a href="/en/support.html"><span data-t="en">Report</span></a>
-        </span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/assets/lang.js"></script>
+<body>
+  <p>This page moved to <a href="https://mangafuru.app/en/source-development.html">MangaFuru official website</a>.</p>
 </body>
 </html>

@@ -2,136 +2,17 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Repository 與外部來源 | MangaFuru</title>
-  <meta name="description" content="了解 MangaFuru 的 Repository 是什麼，以及如何安全加入相容網址、安裝、更新與移除外部來源。">
-  <link rel="canonical" href="https://mangafuru.github.io/zh-hant/repositories.html">
-  <meta property="og:title" content="Repository 與外部來源 | MangaFuru">
-  <meta property="og:description" content="了解 MangaFuru 的 Repository 是什麼，以及如何安全加入相容網址、安裝、更新與移除外部來源。">
-  <meta property="og:site_name" content="MangaFuru">
-  <meta property="og:url" content="https://mangafuru.github.io/zh-hant/repositories.html">
-  <meta property="og:image" content="https://mangafuru.github.io/assets/social-mangafuru.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#0a0a0c">
-  <link rel="icon" href="/assets/app-icon.png">
-  <link rel="stylesheet" href="/assets/styles.css">
-  <link rel="alternate" hreflang="zh-Hant" href="https://mangafuru.github.io/zh-hant/repositories.html">
-  <link rel="alternate" hreflang="en" href="https://mangafuru.github.io/en/repositories.html">
-  <link rel="alternate" hreflang="x-default" href="https://mangafuru.github.io/en/repositories.html">
+  <script>
+    (() => {
+      const destination = 'https://mangafuru.app/zh-hant/repositories.html' + window.location.search + window.location.hash;
+      window.location.replace(destination);
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=https://mangafuru.app/zh-hant/repositories.html">
+  <link rel="canonical" href="https://mangafuru.app/zh-hant/repositories.html">
+  <title>正在前往 MangaFuru 官網</title>
 </head>
-<body class="doc-page">
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/zh-hant/" aria-label="MangaFuru">
-        <img src="/assets/app-icon.png" alt="" width="38" height="38">
-        <span>MangaFuru</span>
-      </a>
-      <nav class="nav" aria-label="Primary">
-        <a aria-current="page" href="/zh-hant/getting-started.html"><span data-t="zh">指南</span></a>
-        <a href="/zh-hant/faq.html">FAQ</a>
-        <a href="/zh-hant/support.html"><span data-t="zh">回報問題</span></a>
-        <a href="/zh-hant/privacy.html"><span data-t="zh">隱私</span></a>
-        <a href="/zh-hant/terms.html"><span data-t="zh">條款</span></a>
-        <a class="nav-download" href="https://apps.apple.com/us/app/mangafuru/id6786539287" rel="noopener"><span data-t="zh">下載</span></a>
-      </nav>
-      <div class="lang-toggle" role="group" aria-label="Language / 語言">
-<a href="/zh-hant/repositories.html" hreflang="zh-Hant" lang="zh-Hant" data-language-link="" aria-label="切換至繁體中文" aria-current="page">繁中</a>
-<a href="/en/repositories.html" hreflang="en" lang="en" data-language-link="" aria-label="Switch to English">EN</a>
-</div>
-    </div>
-  </header>
-
-  <section class="doc-hero">
-    <div class="hero-speed" aria-hidden="true"></div>
-    <div class="doc-shell">
-      <p class="kicker"><span data-t="zh">進階使用指南</span></p>
-      <h1 class="doc-title"><span data-t="zh">Repository 與外部來源</span></h1>
-      <p class="updated"><span data-t="zh">只有已經取得可信 Repository 網址、並知道自己要連接哪個來源時，才需要這篇。</span></p>
-    </div>
-  </section>
-
-  <main class="doc-shell doc-body">
-    <div class="summary-card" style="margin-top:0">
-      <p><span data-t="zh"><strong>Repository 不是漫畫網站，也不包含漫畫。</strong>它是一份可安裝「來源連接器」的索引。來源安裝後，MangaFuru 才能依該來源的規則連接外部服務。</span></p>
-    </div>
-
-    <nav class="toc" aria-label="On this page">
-      <h2><span data-t="zh">本頁內容</span></h2>
-      <ol>
-        <li><a href="#need"><span data-t="zh">什麼時候需要</span></a></li>
-        <li><a href="#before"><span data-t="zh">加入前先確認</span></a></li>
-        <li><a href="#add"><span data-t="zh">加入 Repository</span></a></li>
-        <li><a href="#manage"><span data-t="zh">安裝與管理來源</span></a></li>
-        <li><a href="#safety"><span data-t="zh">安全與責任</span></a></li>
-      </ol>
-    </nav>
-
-    <section class="guide-section" id="need">
-      <h2><span class="n">01</span><span data-t="zh">什麼時候才需要 Repository？</span></h2>
-      <p><span data-t="zh">只有要安裝外部來源時才需要。以下兩種情況完全不需要 Repository：</span></p>
-      <ul class="doc-checklist">
-        <li><span data-t="zh">從「檔案」匯入自己的 EPUB、PDF 或 CBZ。</span></li>
-        <li><span data-t="zh">連接你已經自行架設的 Komga 伺服器。</span></li>
-      </ul>
-      <div class="doc-note"><span data-t="zh">如果你不知道 Repository 網址要從哪裡取得，先不要新增。MangaFuru 不提供或推薦來源清單。</span></div>
-    </section>
-
-    <section class="guide-section" id="before">
-      <h2><span class="n">02</span><span data-t="zh">加入前先確認三件事</span></h2>
-      <ol class="guide-steps">
-        <li><span class="n">1</span><span data-t="zh"><strong>你信任提供者。</strong>Repository 會提供可執行的來源套件，不只是文字清單；不要加入來路不明的網址。</span></li>
-        <li><span class="n">2</span><span data-t="zh"><strong>你有權使用相關服務與內容。</strong>Repository 存在不代表其中每個來源都適合你的所在地、帳號或使用情境。</span></li>
-        <li><span class="n">3</span><span data-t="zh"><strong>你拿到的是完整相容網址。</strong>通常會是 HTTPS 網址，並以 <code>index.min.json</code> 結尾。</span></li>
-      </ol>
-    </section>
-
-    <section class="guide-section" id="add">
-      <h2><span class="n">03</span><span data-t="zh">在 MangaFuru 加入 Repository</span></h2>
-      <p class="route"><span data-t="zh">探索 → 右上角 ＋ → Sources → 頁面底部「新增自訂 Repository URL」</span></p>
-      <ol class="guide-steps">
-        <li><span class="n">1</span><span data-t="zh"><strong>閱讀外部來源提醒。</strong>第一次加入時，確認三項聲明後才能繼續。</span></li>
-        <li><span class="n">2</span><span data-t="zh"><strong>輸入辨識名稱。</strong>名稱只供你自己辨認，不會改變遠端內容。</span></li>
-        <li><span class="n">3</span><span data-t="zh"><strong>貼上完整網址並確認新增。</strong>MangaFuru 會先檢查網址與索引格式；成功後 Repository 會出現在清單。</span></li>
-      </ol>
-    </section>
-
-    <section class="guide-section" id="manage">
-      <h2><span class="n">04</span><span data-t="zh">安裝、更新與移除來源</span></h2>
-      <ol class="guide-steps">
-        <li><span class="n">1</span><span data-t="zh"><strong>打開剛加入的 Repository。</strong>你會看到它提供的可用來源；可用搜尋與篩選縮小範圍。</span></li>
-        <li><span class="n">2</span><span data-t="zh"><strong>在需要的來源旁點「新增」。</strong>等待安裝完成，再回到「探索」開啟來源。</span></li>
-        <li><span class="n">3</span><span data-t="zh"><strong>有新版時使用更新動作。</strong>來源網站改動時，通常需要由套件提供者發布新版；MangaFuru 無法保證第三方服務永久相容。</span></li>
-        <li><span class="n">4</span><span data-t="zh"><strong>不再使用時向左滑動移除。</strong>移除來源前，先確認書庫與備份中是否仍有依賴該來源的作品。</span></li>
-      </ol>
-      <div class="doc-note"><span data-t="zh"><strong>目前不支援直接選取 APK 安裝。</strong>外部來源必須透過相容 Repository 加入；本機檔案與 Komga 則走各自的內建流程。</span></div>
-    </section>
-
-    <section class="guide-section" id="safety">
-      <h2><span class="n">05</span><span data-t="zh">安全與責任</span></h2>
-      <ul class="doc-checklist">
-        <li><span data-t="zh">優先使用 HTTPS，不要為未知來源開啟不安全 HTTP。</span></li>
-        <li><span data-t="zh">登入、token、cookie 與網站驗證只應交給你信任的來源。</span></li>
-        <li><span data-t="zh">不要在公開 issue 貼出帳密、完整 cookie、私密 token 或付費內容。</span></li>
-        <li><span data-t="zh">來源失效可能是第三方服務改版、下線、限制地區或變更條款，不一定是 App 問題。</span></li>
-      </ul>
-      <p><span data-t="zh">如果你要發布自己開發的來源，請接著閱讀 <a href="/zh-hant/source-development.html">開發與發布自己的來源</a>。</span></p>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-bottom" style="border-top:0">
-        <span>© 2026 MangaFuru Team</span>
-        <span>
-          <a href="https://apps.apple.com/us/app/mangafuru/id6786539287" rel="noopener"><span data-t="zh">App Store 下載</span></a> ·
-          <a href="/zh-hant/getting-started.html"><span data-t="zh">上手指南</span></a> ·
-          <a href="/zh-hant/source-development.html"><span data-t="zh">來源開發</span></a> ·
-          <a href="/zh-hant/support.html"><span data-t="zh">回報問題</span></a>
-        </span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/assets/lang.js"></script>
+<body>
+  <p>這個頁面已搬到<a href="https://mangafuru.app/zh-hant/repositories.html">MangaFuru 官網</a>。</p>
 </body>
 </html>

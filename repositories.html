@@ -2,136 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Repositories and external sources | MangaFuru</title>
-  <meta name="description" content="Learn what a MangaFuru repository is and how to safely add a compatible URL, then install, update, and remove external sources.">
-  <link rel="canonical" href="https://mangafuru.github.io/en/repositories.html">
-  <meta property="og:title" content="Repositories and external sources | MangaFuru">
-  <meta property="og:description" content="Learn what a MangaFuru repository is and how to safely add a compatible URL, then install, update, and remove external sources.">
-  <meta property="og:site_name" content="MangaFuru">
-  <meta property="og:url" content="https://mangafuru.github.io/en/repositories.html">
-  <meta property="og:image" content="https://mangafuru.github.io/assets/social-mangafuru.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#0a0a0c">
-  <link rel="icon" href="/assets/app-icon.png">
-  <link rel="stylesheet" href="/assets/styles.css">
-  <link rel="alternate" hreflang="zh-Hant" href="https://mangafuru.github.io/zh-hant/repositories.html">
-  <link rel="alternate" hreflang="en" href="https://mangafuru.github.io/en/repositories.html">
-  <link rel="alternate" hreflang="x-default" href="https://mangafuru.github.io/en/repositories.html">
+  <script>
+    (() => {
+      const destination = 'https://mangafuru.app/en/repositories.html' + window.location.search + window.location.hash;
+      window.location.replace(destination);
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=https://mangafuru.app/en/repositories.html">
+  <link rel="canonical" href="https://mangafuru.app/en/repositories.html">
+  <title>MangaFuru — redirecting</title>
 </head>
-<body class="doc-page">
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/en/" aria-label="MangaFuru">
-        <img src="/assets/app-icon.png" alt="" width="38" height="38">
-        <span>MangaFuru</span>
-      </a>
-      <nav class="nav" aria-label="Primary">
-        <a aria-current="page" href="/en/getting-started.html"><span data-t="en">Guides</span></a>
-        <a href="/en/faq.html">FAQ</a>
-        <a href="/en/support.html"><span data-t="en">Report</span></a>
-        <a href="/en/privacy.html"><span data-t="en">Privacy</span></a>
-        <a href="/en/terms.html"><span data-t="en">Terms</span></a>
-        <a class="nav-download" href="https://apps.apple.com/us/app/mangafuru/id6786539287" rel="noopener"><span data-t="en">Download</span></a>
-      </nav>
-      <div class="lang-toggle" role="group" aria-label="Language / 語言">
-<a href="/zh-hant/repositories.html" hreflang="zh-Hant" lang="zh-Hant" data-language-link="" aria-label="切換至繁體中文">繁中</a>
-<a href="/en/repositories.html" hreflang="en" lang="en" data-language-link="" aria-label="Switch to English" aria-current="page">EN</a>
-</div>
-    </div>
-  </header>
-
-  <section class="doc-hero">
-    <div class="hero-speed" aria-hidden="true"></div>
-    <div class="doc-shell">
-      <p class="kicker"><span data-t="en">Advanced user guide</span></p>
-      <h1 class="doc-title"><span data-t="en">Repositories and external sources</span></h1>
-      <p class="updated"><span data-t="en">You need this guide only when you already have a trusted repository URL and know which source you want to connect.</span></p>
-    </div>
-  </section>
-
-  <main class="doc-shell doc-body">
-    <div class="summary-card" style="margin-top:0">
-      <p><span data-t="en"><strong>A repository is not a manga website and contains no manga.</strong> It is an index of installable source connectors. After a source is installed, MangaFuru can connect to an external service according to that source's rules.</span></p>
-    </div>
-
-    <nav class="toc" aria-label="On this page">
-      <h2><span data-t="en">On this page</span></h2>
-      <ol>
-        <li><a href="#need"><span data-t="en">When you need one</span></a></li>
-        <li><a href="#before"><span data-t="en">Before adding</span></a></li>
-        <li><a href="#add"><span data-t="en">Add a repository</span></a></li>
-        <li><a href="#manage"><span data-t="en">Install and manage sources</span></a></li>
-        <li><a href="#safety"><span data-t="en">Safety and responsibility</span></a></li>
-      </ol>
-    </nav>
-
-    <section class="guide-section" id="need">
-      <h2><span class="n">01</span><span data-t="en">When do you need a repository?</span></h2>
-      <p><span data-t="en">You need one only to install an external source. These two paths do not use repositories at all:</span></p>
-      <ul class="doc-checklist">
-        <li><span data-t="en">Import your own EPUB, PDF, or CBZ from Files.</span></li>
-        <li><span data-t="en">Connect a Komga server you already host yourself.</span></li>
-      </ul>
-      <div class="doc-note"><span data-t="en">If you do not know where a repository URL should come from, do not add one yet. MangaFuru does not provide or recommend source lists.</span></div>
-    </section>
-
-    <section class="guide-section" id="before">
-      <h2><span class="n">02</span><span data-t="en">Check three things before adding</span></h2>
-      <ol class="guide-steps">
-        <li><span class="n">1</span><span data-t="en"><strong>You trust the provider.</strong> A repository distributes executable source packages, not only text metadata. Do not add unknown URLs.</span></li>
-        <li><span class="n">2</span><span data-t="en"><strong>You have the right to use the service and content.</strong> A listed source is not automatically appropriate for your region, account, or use case.</span></li>
-        <li><span class="n">3</span><span data-t="en"><strong>You have the complete compatible URL.</strong> It is normally an HTTPS URL ending in <code>index.min.json</code>.</span></li>
-      </ol>
-    </section>
-
-    <section class="guide-section" id="add">
-      <h2><span class="n">03</span><span data-t="en">Add a repository in MangaFuru</span></h2>
-      <p class="route"><span data-t="en">Browse → top-right + → Sources → “Add Custom Repository URL” at the bottom</span></p>
-      <ol class="guide-steps">
-        <li><span class="n">1</span><span data-t="en"><strong>Review the external-source notice.</strong> The first time you add one, acknowledge all three statements before continuing.</span></li>
-        <li><span class="n">2</span><span data-t="en"><strong>Enter a label.</strong> The name is only for your own reference and does not change remote content.</span></li>
-        <li><span class="n">3</span><span data-t="en"><strong>Paste the full URL and confirm.</strong> MangaFuru checks the URL and index format first; after success, the repository appears in the list.</span></li>
-      </ol>
-    </section>
-
-    <section class="guide-section" id="manage">
-      <h2><span class="n">04</span><span data-t="en">Install, update, and remove sources</span></h2>
-      <ol class="guide-steps">
-        <li><span class="n">1</span><span data-t="en"><strong>Open the repository you added.</strong> You will see its available sources; use search and filters to narrow the list.</span></li>
-        <li><span class="n">2</span><span data-t="en"><strong>Tap Add beside the source you need.</strong> Wait for installation to finish, then return to Browse and open the source.</span></li>
-        <li><span class="n">3</span><span data-t="en"><strong>Use Update when a newer version appears.</strong> Website changes normally require the package provider to publish an update; MangaFuru cannot guarantee permanent third-party compatibility.</span></li>
-        <li><span class="n">4</span><span data-t="en"><strong>Swipe left to remove a source you no longer use.</strong> First check whether your library or backup still contains titles that depend on it.</span></li>
-      </ol>
-      <div class="doc-note"><span data-t="en"><strong>Direct APK file installation is not currently supported.</strong> External sources must be added through a compatible repository; local files and Komga use their own built-in flows.</span></div>
-    </section>
-
-    <section class="guide-section" id="safety">
-      <h2><span class="n">05</span><span data-t="en">Safety and responsibility</span></h2>
-      <ul class="doc-checklist">
-        <li><span data-t="en">Prefer HTTPS and do not enable insecure HTTP for an unknown source.</span></li>
-        <li><span data-t="en">Provide logins, tokens, cookies, or website verification only to sources you trust.</span></li>
-        <li><span data-t="en">Never post credentials, full cookies, private tokens, or paid content in a public issue.</span></li>
-        <li><span data-t="en">A source can fail because a third-party service changed, went offline, restricted regions, or changed its terms; it is not always an app problem.</span></li>
-      </ul>
-      <p><span data-t="en">To publish a source you developed yourself, continue to <a href="/en/source-development.html">Develop and publish your own source</a>.</span></p>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-bottom" style="border-top:0">
-        <span>© 2026 MangaFuru Team</span>
-        <span>
-          <a href="https://apps.apple.com/us/app/mangafuru/id6786539287" rel="noopener"><span data-t="en">Download</span></a> ·
-          <a href="/en/getting-started.html"><span data-t="en">Getting started</span></a> ·
-          <a href="/en/source-development.html"><span data-t="en">Source development</span></a> ·
-          <a href="/en/support.html"><span data-t="en">Report</span></a>
-        </span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/assets/lang.js"></script>
+<body>
+  <p>This page moved to <a href="https://mangafuru.app/en/repositories.html">MangaFuru official website</a>.</p>
 </body>
 </html>

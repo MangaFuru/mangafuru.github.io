@@ -1,60 +1,18 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>在 iPhone 與 iPad 連接 Komga | MangaFuru</title>
-<meta name="description" content="用 MangaFuru 連接自己的 Komga 書庫：準備伺服器網址、登入資料，完成連接並排查常見問題。">
-<link rel="canonical" href="https://mangafuru.github.io/zh-hant/guides/komga-ios.html">
-<meta property="og:title" content="在 iPhone 與 iPad 連接 Komga | MangaFuru">
-<meta property="og:description" content="用 MangaFuru 連接自己的 Komga 書庫：準備伺服器網址、登入資料，完成連接並排查常見問題。">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="MangaFuru">
-<meta property="og:url" content="https://mangafuru.github.io/zh-hant/guides/komga-ios.html">
-<meta property="og:image" content="https://mangafuru.github.io/assets/social-mangafuru.png">
-<meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="/assets/styles.css">
-<link rel="icon" href="/assets/app-icon.png">
-<link rel="alternate" hreflang="zh-Hant" href="https://mangafuru.github.io/zh-hant/guides/komga-ios.html">
-<link rel="alternate" hreflang="en" href="https://mangafuru.github.io/en/guides/komga-ios.html">
-<link rel="alternate" hreflang="x-default" href="https://mangafuru.github.io/en/guides/komga-ios.html">
+  <meta charset="utf-8">
+  <script>
+    (() => {
+      const destination = 'https://mangafuru.app/zh-hant/guides/komga-ios.html' + window.location.search + window.location.hash;
+      window.location.replace(destination);
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=https://mangafuru.app/zh-hant/guides/komga-ios.html">
+  <link rel="canonical" href="https://mangafuru.app/zh-hant/guides/komga-ios.html">
+  <title>正在前往 MangaFuru 官網</title>
 </head>
 <body>
-<header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/zh-hant/" aria-label="MangaFuru">
-        <img src="/assets/app-icon.png" alt="" width="38" height="38">
-        <span>MangaFuru</span>
-      </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/zh-hant/getting-started.html"><span data-t="zh">指南</span></a>
-        <a href="/zh-hant/faq.html">FAQ</a>
-        <a href="/zh-hant/support.html"><span data-t="zh">回報問題</span></a>
-        <a href="/zh-hant/privacy.html"><span data-t="zh">隱私</span></a>
-        <a href="/zh-hant/terms.html"><span data-t="zh">條款</span></a>
-        <a class="nav-download" href="https://apps.apple.com/us/app/mangafuru/id6786539287" rel="noopener"><span data-t="zh">下載</span></a>
-      </nav>
-      <div class="lang-toggle" role="group" aria-label="Language / 語言">
-<a href="/zh-hant/guides/komga-ios.html" hreflang="zh-Hant" lang="zh-Hant" data-language-link="" aria-label="切換至繁體中文" aria-current="page">繁中</a>
-<a href="/en/guides/komga-ios.html" hreflang="en" lang="en" data-language-link="" aria-label="Switch to English">EN</a>
-</div>
-    </div>
-  </header><main class="doc-shell"><p class="kicker"><a href="/zh-hant/getting-started.html">使用指南</a></p><h1 class="doc-title">在 iPhone 與 iPad 連接 Komga</h1><p class="lead">用 MangaFuru 連接自己的 Komga 書庫：準備伺服器網址、登入資料，完成連接並排查常見問題。</p><figure class="guide-visual"><img src="/assets/guides/komga-ios-zh.svg" width="720" height="420" alt="探索 → 來源管理 → 輸入 Komga 網址與帳密 → 連接 → 開啟自己的書庫"><figcaption>流程示意圖；不是 App 畫面截圖。</figcaption></figure><section class="guide-section" id="step-1"><h2>開始前準備什麼？</h2><p>Komga 是由你自行架設及管理的漫畫書庫。MangaFuru 是 iPhone 與 iPad 上的閱讀端，不會替你建立伺服器，也不附漫畫目錄。先備妥可從裝置連到的伺服器網址、Komga 帳號與密碼，並確認帳號有權讀取書庫。</p><p>若伺服器只在家中網路提供服務，先讓裝置連上同一個網路；外出存取則取決於你自己的網路設定。只輸入自己信任的伺服器。</p></section>
-<section class="guide-section" id="step-2"><h2>連接你的書庫</h2><ol class="guide-steps"><li><strong>探索 → ＋。</strong>開啟底部「探索」，點右上角＋進入來源管理。</li><li><strong>新增 Komga。</strong>點工具列的磁碟加號圖示。Komga 已內建，不需要先加入 Repository。</li><li><strong>填寫連線資料。</strong>輸入顯示名稱、完整伺服器網址、使用者名稱與密碼。網址請使用實際提供服務的位址與通訊協定；不要填入某一本書的網頁網址。</li><li><strong>連接並開啟書庫。</strong>點「連接」，等待驗證成功。回到探索，開啟新增的來源，選作品進入詳情後開始閱讀。</li></ol></section>
-<section class="guide-section" id="step-3"><h2>連不上時先看哪裡？</h2><ul><li><strong>網址或連線錯誤：</strong>先用同一台裝置確認能開啟自己的 Komga，再核對主機、連接埠及必要的路徑。</li><li><strong>登入失敗：</strong>核對 Komga 帳號、密碼及書庫存取權限。</li><li><strong>憑證問題：</strong>修正伺服器的 HTTPS 憑證設定；不要為了連線而關閉安全防護。</li><li><strong>沒有可用連線：</strong>目前最多保留三個 Komga 連線，請先檢查已設定的來源。</li><li><strong>書庫是空的：</strong>先在 Komga 確認書庫已有內容且帳號可存取。連線成功本身不代表伺服器上已經有書。</li></ul></section>
-<section class="guide-section" id="step-4"><h2>閱讀、離線與進度</h2><p>在作品詳情開始閱讀後，MangaFuru 會保留閱讀進度，方便下次續讀。閱讀模式依內容類型而異，可用的章節下載功能也依來源而定。若打算離線閱讀，先完成下載，再確認目標章節可開啟；不要把連接 Komga 當作整個書庫都已下載。</p><p>伺服器的可用性與內容仍由你自己的 Komga 環境負責。這篇教學不承諾跨 App 的進度同步。</p></section>
-<p><a class="btn btn--primary" href="https://apps.apple.com/us/app/mangafuru/id6786539287">在 App Store 下載</a></p><p><a href="/zh-hant/faq.html">FAQ</a> · <a href="/zh-hant/support.html">回報問題</a></p></main><footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-bottom" style="border-top:0">
-        <span>© 2026 MangaFuru Team</span>
-        <span>
-          <a href="https://apps.apple.com/us/app/mangafuru/id6786539287" rel="noopener"><span data-t="zh">App Store 下載</span></a> ·
-          <a href="/zh-hant/getting-started.html"><span data-t="zh">指南</span></a> ·
-          <a href="/zh-hant/support.html"><span data-t="zh">回報問題</span></a> ·
-          <a href="/zh-hant/privacy.html"><span data-t="zh">隱私</span></a> ·
-          <a href="/zh-hant/terms.html"><span data-t="zh">條款</span></a>
-        </span>
-      </div>
-    </div>
-  </footer><script src="/assets/lang.js"></script>
-</body></html>
+  <p>這個頁面已搬到<a href="https://mangafuru.app/zh-hant/guides/komga-ios.html">MangaFuru 官網</a>。</p>
+</body>
+</html>
